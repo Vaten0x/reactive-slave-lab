@@ -1,0 +1,44 @@
+import uvm_pkg::*;
+`include "uvm_macros.svh"
+
+module top;
+
+    logic clk;
+    logic rst;
+
+    //instantiate the interface
+    bus_if bus_if(clk, rst);
+
+    initial clk = 1'b0;
+    always #5 clk = ~clk;
+
+    initial begin
+        rst = 1'b1;
+        repeat (5) @(posedge clk);
+        rst = 1'b0;
+    end
+
+    //instantiate the DUT with the interface signals except clk and rst since thsoe are being drived here at the top.sv
+    master_DUT DUT(
+        .clk(clk),
+        .rst(rst),
+        .ready(bus_if.ready),
+        .rdata(bus_if.rdata),
+        .err(bus_if.err),
+        .req(bus_if.req),
+        .we(bus_if.we),
+        .addr(bus_if.addr),
+        .wdata(bus_if.wdata)
+    );
+
+    //put the interface in the config_db 
+    //the arguments goes in this order: context, path, name, value 
+    //null means start from the top of the testbench
+    //"*" means visible to every component
+    //"vif" is the key and this is what the driver and monitor must use exactly this string in their get
+    //and the bus_if is the handle being stored
+    initial begin
+        uvm_config_db#(virtual bus_if)::set(null, "*", "vif", bus_if);
+    end
+
+endmodule
