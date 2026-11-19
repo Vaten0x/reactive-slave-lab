@@ -3,7 +3,7 @@ import uvm_pkg::*;
 
 `include "env.sv"
 
-module top;
+module tb_top;
 
     logic clk;
     logic rst;
@@ -20,7 +20,7 @@ module top;
         rst = 1'b0;
     end
 
-    //instantiate the DUT with the interface signals except clk and rst since thsoe are being drived here at the top.sv
+    //instantiate the DUT with the interface signals except clk and rst since thsoe are being drived here at the tb_top.sv
     master_DUT DUT(
         .clk(clk),
         .rst(rst),
