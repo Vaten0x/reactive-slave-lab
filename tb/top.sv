@@ -1,6 +1,8 @@
 import uvm_pkg::*;
 `include "uvm_macros.svh"
 
+`include "env.sv"
+
 module top;
 
     logic clk;
@@ -39,6 +41,8 @@ module top;
     //and the bus_if is the handle being stored
     initial begin
         uvm_config_db#(virtual bus_if)::set(null, "*", "vif", bus_if);
+
+        run_test();
     end
 
 endmodule
