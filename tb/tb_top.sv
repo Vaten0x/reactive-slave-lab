@@ -1,6 +1,7 @@
 import uvm_pkg::*;
 `include "uvm_macros.svh"
 
+`include "slave_transaction.sv"
 `include "env.sv"
 `include "test.sv"
 
