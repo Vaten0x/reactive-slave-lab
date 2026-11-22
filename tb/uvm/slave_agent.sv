@@ -10,7 +10,7 @@ class slave_agent extends uvm_agent;
     endfunction
 
     function void build_phase(uvm_phase phase);
-        super.build_phase(slave_agent);
+        super.build_phase(phase);
 
         `uvm_info("AGENT", "build phase for slave_agent.sv", UVM_LOW);
 
