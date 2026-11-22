@@ -12,7 +12,7 @@ class slave_base_test extends uvm_test;
     function void build_phase(uvm_phase phase);
         super.build_phase(phase);
         
-        `uvm_info("TEST", "build phase", UVM_LOW);
+        `uvm_info("TEST", "build phase for test.sv", UVM_LOW);
 
         env = slave_env::type_id::create("slave_env", this);
     endfunction
