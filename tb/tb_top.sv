@@ -2,6 +2,7 @@ import uvm_pkg::*;
 `include "uvm_macros.svh"
 
 `include "env.sv"
+`include "test.sv"
 
 module tb_top;
 
