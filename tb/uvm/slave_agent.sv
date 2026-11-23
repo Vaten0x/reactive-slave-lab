@@ -5,6 +5,7 @@ class slave_agent extends uvm_agent;
     //components 
     slave_sequencer sequencer;
     slave_driver driver;
+    slave_monitor monitor;
 
     function new(string name, uvm_component parent);
         super.new(name, parent);
@@ -17,6 +18,7 @@ class slave_agent extends uvm_agent;
 
         driver = slave_driver::type_id::create("driver", this);
         sequencer = slave_sequencer::type_id::create("sequencer", this);
+        monitor = slave_monitor::type_id::create("monitor", this);
     endfunction
 
     function void connect_phase(uvm_phase phase);

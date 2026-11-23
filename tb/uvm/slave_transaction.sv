@@ -1,9 +1,11 @@
 class slave_transaction extends uvm_sequence_item;
 
+    // UVM driver drives these
     rand logic ready;
     rand logic [7:0] rdata;
     rand logic err;
 
+    // DUT drives these
     logic req;
     logic we;
     logic [2:0] addr; 

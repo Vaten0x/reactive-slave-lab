@@ -20,7 +20,12 @@ class slave_driver extends uvm_driver#(slave_transaction);
     task run_phase(uvm_phase phase);
         slave_transaction transaction;
 
-        `uvm_info("DRIVER", "starting slave_driver", UVM_LOW);
+        vif.ready <= 1'b0;
+        vif.rdata <= 8'd0;
+        vif.err <= 1'b0;
+
+        wait(!vif.rst);
+        `uvm_info("DRIVER", "reset deasserted, starting slave_driver", UVM_LOW);
 
         forever begin
             //get transaction from sequencer
