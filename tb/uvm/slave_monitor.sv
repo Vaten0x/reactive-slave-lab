@@ -26,6 +26,8 @@ class slave_monitor extends uvm_monitor;
 
     task run_phase(uvm_phase phase);
         slave_transaction transaction;
+        bit sent;
+        string msg;
 
         wait(!vif.rst);
         `uvm_info("MONITOR", "Reset has been deasserted, we start on the monitor", UVM_LOW)
@@ -34,13 +36,29 @@ class slave_monitor extends uvm_monitor;
             @(posedge vif.clk);
 
             if (vif.rst) begin 
-                `uvm_info("MONITOR", "reset is high back again so we cant do this?", UVM_LOW)
-            end else begin
+                //rst is still high so we shouldn't do anything
+                `uvm_info("MONITOR", "reset is high back, continue", UVM_LOW)
+                sent = 1'b0;
+                continue;
+            end else if (vif.req == 1'b1 && sent != 1'b1) begin //new request
+                `uvm_info("MONITOR", "create transaction", UVM_LOW)
                 transaction = slave_transaction::type_id::create("transaction");
+
+                transaction.we = vif.we;
+                transaction.addr = vif.addr;
+                transaction.wdata = vif.wdata;
+
+                `uvm_info("MONITOR", "write transaction through the ap", UVM_LOW)
+
+                analysis_port.write(transaction);
+
+                msg = $sformatf("write done, published: we=%0b addr=%0d wdata=%0h", vif.we, vif.addr, vif.wdata);
+
+                `uvm_info("MONITOR", msg, UVM_LOW)
+                sent = 1'b1;
+            end else if (vif.req == 1'b1 && vif.ready == 1'b1) begin //handshake is done so clear the sent flag
+                sent = 1'b0;
             end
-
-
-            analysis_port.write(transaction);
         end
 
     endtask
