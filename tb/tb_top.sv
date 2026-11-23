@@ -2,6 +2,7 @@ import uvm_pkg::*;
 `include "uvm_macros.svh"
 
 `include "slave_transaction.sv"
+`include "slave_sequencer.sv"
 `include "slave_driver.sv"
 `include "slave_agent.sv"
 `include "env.sv"
@@ -39,8 +40,8 @@ module tb_top;
 
     //put the interface in the config_db 
     //the arguments goes in this order: context, path, name, value 
-    //null means start from the top of the testbench
-    //"*" means visible to every component
+    //null means start from the top of the testbench not anything under a child, exactly this
+    //"*" means visible to every component, every path works
     //"vif" is the key and this is what the driver and monitor must use exactly this string in their get
     //and the bus_if is the handle being stored
     initial begin

@@ -3,6 +3,7 @@ class slave_agent extends uvm_agent;
     `uvm_component_utils(slave_agent)
 
     //components 
+    slave_sequencer sequencer;
     slave_driver driver;
 
     function new(string name, uvm_component parent);
@@ -15,6 +16,17 @@ class slave_agent extends uvm_agent;
         `uvm_info("AGENT", "build phase for slave_agent.sv", UVM_LOW);
 
         driver = slave_driver::type_id::create("driver", this);
+        sequencer = slave_sequencer::type_id::create("sequencer", this);
     endfunction
 
+    function void connect_phase(uvm_phase phase);
+        super.connect_phase(phase);
+
+        `uvm_info(get_type_name(), "Connect phase", UVM_HIGH)
+
+        //connect driver's seq_item_port to sequencer's seq_item_export
+        driver.seq_item_port.connect(sequencer.seq_item_export);
+
+        `uvm_info(get_type_name(), "Driver is connected to the sequencer", UVM_HIGH)
+    endfunction
 endclass

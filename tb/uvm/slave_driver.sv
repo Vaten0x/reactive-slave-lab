@@ -1,4 +1,4 @@
-class slave_driver extends uvm_driver;
+class slave_driver extends uvm_driver#(slave_transaction);
 
     `uvm_component_utils(slave_driver)
 
@@ -11,17 +11,31 @@ class slave_driver extends uvm_driver;
     function void build_phase(uvm_phase phase);
         super.build_phase(phase);
 
-        if (!uvm_config_db#(virtual bus_if)::get(this, "", "vif", bus_if)) begin
+        if (!uvm_config_db#(virtual bus_if)::get(this, "", "vif", vif)) begin
             `uvm_fatal("DRIVER", "Virtual Interface not found in config_db")
         end
     endfunction
 
     //use vif from uvm_config_db to drive the transaction and turn them into pin wiggles thats given by the sequencer
     task run_phase(uvm_phase phase);
-        `uvm_info("DRIVER", "starting slave_driver", UVM_LOW);
-
         slave_transaction transaction;
 
+        `uvm_info("DRIVER", "starting slave_driver", UVM_LOW);
+
+        forever begin
+            //get transaction from sequencer
+            seq_item_port.get_next_item(transaction);
+
+            //drive the transaction
+            drive_transaction(transaction);
+
+            //tell sequencer it's finished
+            seq_item_port.item_done();
+        end
+    endtask
+
+    // task to drive a single transaction
+    task drive_transaction(slave_transaction transaction);
         
     endtask
 endclass
