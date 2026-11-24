@@ -60,7 +60,5 @@ class slave_monitor extends uvm_monitor;
                 sent = 1'b0;
             end
         end
-
     endtask
-
 endclass

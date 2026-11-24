@@ -15,4 +15,11 @@ class slave_sequencer extends uvm_sequencer#(slave_transaction);
         tlm_fifo = new("tlm_fifo", this);
     endfunction
 
+    //use used() to see whether the requests are actually being stored
+    function void report_phase(uvm_phase phase);
+        super.report_phase(phase);
+
+        `uvm_info("SEQUENCER", $sformatf("FIFO used = %0d", req_fifo.used()), UVM_LOW)
+    endfunction
+
 endclass

@@ -29,6 +29,11 @@ class slave_agent extends uvm_agent;
         //connect driver's seq_item_port to sequencer's seq_item_export
         driver.seq_item_port.connect(sequencer.seq_item_export);
 
+        //connect monitor's analysis_port with the sequencer's uvm_tlm_analysis_fifo
+        //this is so that the monitor gets that handle of write() 
+        //and sequencer will use the tlm_fifo.get() to get the transaction
+        monitor.analysis_port.connect(sequencer.tlm_fifo.analysis_export);
+
         `uvm_info(get_type_name(), "Driver is connected to the sequencer", UVM_HIGH)
     endfunction
 endclass
